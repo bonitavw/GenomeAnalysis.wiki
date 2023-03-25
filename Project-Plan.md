@@ -10,21 +10,23 @@
 
 ## Timeline
 * What is the time frame for your project? Can you define some time checkpoints for when you should have finished certain analyses? When do you need to have finished running all the software so you can start to analyze the data?
+Running time is estimated based on the fact that it uses 1 core. 
 
 | Analysis | Software | Running Time | Deadline | 
 |----------|----------|----------|----------|
-| Quality Control | FastQC | ~ 10 min |  |
-| Pre-processing reads | Trimmomatic | ~ 50 min per file (1 core) |  |  
-| Genome Assembly | Spades | ~ 2 hours (1  core) | 13/4 | 
-|  | Canu| ~ 4.5 hours (1  core) | 13/4 | 
-| Assembly Evaluation | Quast | < 15 min (1  core) | | 
-|  | MUMmerplot | < 5 min (1  core) | | 
-|  | BCFtools | ~ 90 min (1  core) | | 
+| Quality Control | FastQC | ~ 10 min | 13/4 |
+| Pre-processing reads | Trimmomatic | ~ 50 min per file | 13/4 |  
+| Genome Assembly | Spades | ~ 2 hours | 13/4 | 
+|  | Canu| ~ 4.5 hours| 13/4 | 
+| Assembly Evaluation | Quast | < 15 min|13/4 | 
+|  | MUMmerplot | < 5 min  |13/4 | 
+|  | BCFtools | ~ 90 min | 13/4| 
 | Genome Annotation | Prokka | < 5 min | 13/4 | 
-| Alignment | BWA | ~ 30 min (1 core) |  |
-| Quality Control | FastQC | ~ 10 min |  |
-| Comparative Genomics | | | 19/4 | 
-| RNA Mapping | | | 10/5 | 
+| Alignment | BWA (paired-end reads) | ~ 30 min  | 19/4 |
+| | BWA (single reads) | < 15 min  | 19/4 |
+| Comparative Genomics | Htseq (paired-end reads) | ~ 2-7 hours  |  10/5 | 
+| | Htseq (single reads) | < 10 min|  10/5 | 
+| | Deseq2 | Variable |  10/5 | 
 
 
 ## Data
