@@ -1,20 +1,20 @@
 ## Project Aim
 
-The project is based on the paper 'RNA-seq and Tn-seq reveal fitness determinants of vancomycin-resistant Enterococcus faecium during growth in human serum' published by Xinglin Zhang et al. The aim of the project is to 
+During this project, the bioinformatic analysis of the paper 'RNA-seq and Tn-seq reveal fitness determinants of vancomycin-resistant Enterococcus faecium during growth in human serum' published by Xinglin Zhang et al will be replicated. The aim of the project is to identify which genes of the bacterial species E. faecium allow it to survive and grow in human blood by employing different profiling techniques using a combination of RNA-seq and Tn-seq data. 
 
 The main analyses that are included in this study are:
 * Genome assembly on E. faecium
 * Differential gene expression of E. faecium on human serum against rich medium using RNA-Seq data.
 * Identification of genes that contribute to survival and growth in human serum using Tn-Seq data.
 
-## Analysis
+## Workflow
 
 ![Workflow GenomeAnalysis_resize](https://user-images.githubusercontent.com/45999599/227721556-02106939-b927-4073-bc58-9151b8e6d91c.png)
 
 
 ## Timeline
 
-During this project, there are two main checkpoints that need to be considered. The first checkpoint is on the 14th of April, for which the genome assembly and genome annotation need to be finished. The second checkpoint on the 2nd of May requires the comparative genomics to be finished. According to these deadlines, the timeline (see below) has been created. The running time is estimated based on the fact that it uses 1 core. 
+During this project, there are two main checkpoints that need to be considered. The first checkpoint is on the 14th of April, for which the genome assembly and genome annotation need to be finished. The second checkpoint on the 2nd of May requires the comparative genomics to be completed. According to these deadlines, the timeline (see below) has been created. The running time is estimated based on the fact that it uses 1 core. 
 
 | Analysis | Type | Software | Running Time | Deadline | 
 |----------|----------|----------|----------|----------|
@@ -35,8 +35,8 @@ During this project, there are two main checkpoints that need to be considered. 
 
 
 ## Data
-_What types of data will you be handling? How much space do you need in order to store the data? (You might not know that in advance, but pay attention to this as you work and manage your available space!)_
-During this project, both RNAseq 
+
+A combination of RNA-seq and Tn-seq data is used to identify which genes of the bacterial species E. faecium allow it to survive and grow in human serum. The data that was generated during the study was published at the European Nucleotide Archive under the accession number PRJEB19025. However, in this particular case, the data had already been imported to the computational cluster (UPPMAX). As the computational space is limited, symbolic links to the location of the data will be used during the analysis. Additionally, the data is zipped, as the majority of the programs are capable of handling zipped files.      
 
 
 ## Project organization
@@ -75,14 +75,12 @@ genome_analysis/
 │ │ │   ├── m131023_233432_42174_c100519312550000001823081209281335_s1_X0.1.subreads.fastq.gz ->
 │ │ │   ├── m131023_233432_42174_c100519312550000001823081209281335_s1_X0.2.subreads.fastq.gz ->
 │ │ │   └── ...
-│ │ │
 │ │ └── transcriptomics_data/
 | |     ├── RNA-Seq_BH/
 | |     ├── RNA-Seq_Serum/
 | |       ├── untrimmed/
 | |       └── ...
 | |     └── ...
-│ │ 
 │ ├── trimmed_data/
 │ └── README.md
 │
