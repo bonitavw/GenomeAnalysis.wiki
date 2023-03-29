@@ -1,21 +1,25 @@
 ## Project Aim
-* What is the aim of your project? What question(s) do you want to answer with your research?
 
+The project is based on the paper 'RNA-seq and Tn-seq reveal fitness determinants of vancomycin-resistant Enterococcus faecium during growth in human serum' published by Xinglin Zhang et al. The aim of the project is to 
+
+The main analyses that are included in this study are:
+* Genome assembly on E. faecium
+* Differential gene expression of E. faecium on human serum against rich medium using RNA-Seq data.
+* Identification of genes that contribute to survival and growth in human serum using Tn-Seq data.
 
 ## Analysis
-* What type of analysis will you perform in order to answer these questions? And in which order? Which software will you use? Are there any time bottlenecks? If so, can you identify any analyses that will require longer times?
 
 ![Workflow GenomeAnalysis_resize](https://user-images.githubusercontent.com/45999599/227721556-02106939-b927-4073-bc58-9151b8e6d91c.png)
 
 
 ## Timeline
-* What is the time frame for your project? Can you define some time checkpoints for when you should have finished certain analyses? When do you need to have finished running all the software so you can start to analyze the data?
-Running time is estimated based on the fact that it uses 1 core. 
+
+During this project, there are two main checkpoints that need to be considered. The first checkpoint is on the 14th of April, for which the genome assembly and genome annotation need to be finished. The second checkpoint on the 2nd of May requires the comparative genomics to be finished. According to these deadlines, the timeline (see below) has been created. The running time is estimated based on the fact that it uses 1 core. 
 
 | Analysis | Type | Software | Running Time | Deadline | 
 |----------|----------|----------|----------|----------|
 | Quality Control | Illumina | FastQC | ~ 10 min | 14/4 |
-| | PacBio | Inside Canu |  | 14/4 |
+| | PacBio | Inside Canu | - | 14/4 |
 | Pre-processing reads | Illumina | Trimmomatic | ~ 50 min per file |14/4 |  
 | Genome Assembly | Illumina | Spades | ~ 2 hours | 14/4 | 
 |  | PacBio | Canu | ~ 4.5 hours|14/4 | 
@@ -31,62 +35,53 @@ Running time is estimated based on the fact that it uses 1 core.
 
 
 ## Data
-* What types of data will you be handling? How much space do you need in order to store the data? (You might not know that in advance, but pay attention to this as you work and manage your available space!)
+_What types of data will you be handling? How much space do you need in order to store the data? (You might not know that in advance, but pay attention to this as you work and manage your available space!)_
 During this project, both RNAseq 
 
 
 ## Project organization
-* How will you organize your data? 
+
+The organization of the working directory of this project is shown below. The analysis, code, results, and data are each in a separate folder, with all folders having their own README file containing information about that specific directory. The data is not stored in the working directory, as there is not enough storage available, therefore, symbolic links (indicated by '->') are used. 
+
 ```bash
 genome_analysis/
 │
 ├── analysis/
-│ ├── preprocessing/
-│ │ ├── RNA-seq/
-│ │ │ ├── sample_1_trimmed.fastq.gz
-│ │ │ ├── sample_2_trimmed.fastq.gz
-│ │ │ └── ...
-│ │ │
-│ │ └── Tn-seq/
-│ │ ├── sample_1_trimmed.fastq.gz
-│ │ ├── sample_2_trimmed.fastq.gz
-│ │ └── ...
-│ │
-│ ├── alignment/
-│ │ ├── RNA-seq/
-│ │ │ ├── sample_1.bam
-│ │ │ ├── sample_2.bam
-│ │ │ └── ...
-│ │ │
-│ │ └── Tn-seq/
-│ │ ├── sample_1.bam
-│ │ ├── sample_2.bam
-│ │ └── ...
-│ │
+│ ├── 01_preprocessing/
+│ ├── 02_genome_assembly/
+│ ├── 03_assembly_evaluation/
+│ ├── 04_genome_annotation/
+│ ├── 05_alignment/
+│ ├── 06_comparative_genomics/
 │ └── README.md
 |
 ├── code/
-│ ├── preprocessing/
-│ ├── alignment/
-│ ├── quantification/
-│ ├── essential_genes/
-│ ├── differential_expression/
-│ ├── integration/
+│ ├── 01_preprocessing/
+│ ├── 02_genome_assembly/
+│ ├── ...
 │ └── README.md
 │
 ├── data/
 │ ├── metadata/
 │ │ └── sample_information.csv 
 │ ├── raw_data/
-│ │ ├── RNA-seq/
-│ │ │ ├── sample_1.fastq.gz
-│ │ │ ├── sample_2.fastq.gz
-│ │ │ └── ...
+│ │ ├── genomics_data/
+│ │ │ ├── Illumina/
+│ │ │ | ├── E745-1.L500_SZAXPI015146-56_1_clean.fq.gz ->
+│ │ │ | └── E745-1.L500_SZAXPI015146-56_2_clean.fq.gz ->
+│ │ │ ├── Nanopore/
+│ │ │ | └── E745_all.fasta.gz ->
+│ │ │ └── PacBio/
+│ │ │   ├── m131023_233432_42174_c100519312550000001823081209281335_s1_X0.1.subreads.fastq.gz ->
+│ │ │   ├── m131023_233432_42174_c100519312550000001823081209281335_s1_X0.2.subreads.fastq.gz ->
+│ │ │   └── ...
 │ │ │
-│ │ └── Tn-seq/
-│ │ ├── sample_1.fastq.gz
-│ │ ├── sample_2.fastq.gz
-│ │ └── ...
+│ │ └── transcriptomics_data/
+| |     ├── RNA-Seq_BH/
+| |     ├── RNA-Seq_Serum/
+| |       ├── untrimmed/
+| |       └── ...
+| |     └── ...
 │ │ 
 │ ├── trimmed_data/
 │ └── README.md
