@@ -14,7 +14,7 @@ The main analyses that are included in this study are:
 
 ## Timeline
 
-During this project, there are two main checkpoints that need to be considered. The first checkpoint is on the 14th of April, for which the genome assembly and genome annotation need to be finished. The second checkpoint on the 2nd of May requires the comparative genomics to be completed. According to these deadlines, the timeline (see below) has been created. The running time is estimated based on the fact that it uses 1 core. 
+During this project, there are two main checkpoints that need to be considered. The first checkpoint is on the 14th of April, for which the genome assembly and genome annotation need to be finished. The second checkpoint on the 2nd of May requires the comparative genomics to be completed. According to these deadlines, the timeline (see below) has been created. The running time is estimated based on the fact that it uses one core. 
 
 | Analysis | Type | Software | Running Time | Deadline | 
 |----------|----------|----------|----------|----------|
@@ -84,9 +84,6 @@ genome_analysis/
 │ ├── trimmed_data/
 │ └── README.md
 │
-├── logs/
-│ └── README.md
-│
 ├── results/
 │ ├── figures/
 │ ├── reports/
@@ -94,7 +91,6 @@ genome_analysis/
 │ └── README.md
 │
 ├── scratch/
-│ └── README.md
-|
+├── logs/
 └── README.md
 ```
