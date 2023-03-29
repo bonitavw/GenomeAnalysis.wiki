@@ -67,13 +67,13 @@ genome_analysis/
 │ ├── raw_data/
 │ │ ├── genomics_data/
 │ │ │ ├── Illumina/
-│ │ │ | ├── E745-1.L500_SZAXPI015146-56_1_clean.fq.gz ->
-│ │ │ | └── E745-1.L500_SZAXPI015146-56_2_clean.fq.gz ->
+│ │ │ | ├── E745-1.L500_SZAXPI015146-56_1_clean.fq.gz -> ../../../genomics_data/Illumina/E745-1.L500_SZAXPI015146-56_1_clean.fq.gz
+│ │ │ | └── E745-1.L500_SZAXPI015146-56_2_clean.fq.gz -> ../../../genomics_data/Illumina/E745-1.L500_SZAXPI015146-56_2_clean.fq.gz
 │ │ │ ├── Nanopore/
 │ │ │ | └── E745_all.fasta.gz ->
 │ │ │ └── PacBio/
-│ │ │   ├── m131023_233432_42174_c100519312550000001823081209281335_s1_X0.1.subreads.fastq.gz ->
-│ │ │   ├── m131023_233432_42174_c100519312550000001823081209281335_s1_X0.2.subreads.fastq.gz ->
+│ │ │   ├── m131023_233432_42174_c100519312550000001823081209281335_s1_X0.1.subreads.fastq.gz -> ../../../genomics_data/PacBio/m131023_233432_42174_c100519312550000001823081209281335_s1_X0.1.subreads.fastq.gz
+│ │ │   ├── m131023_233432_42174_c100519312550000001823081209281335_s1_X0.2.subreads.fastq.gz -> ../../../genomics_data/PacBio/m131023_233432_42174_c100519312550000001823081209281335_s1_X0.2.subreads.fastq.gz
 │ │ │   └── ...
 │ │ └── transcriptomics_data/
 | |     ├── RNA-Seq_BH/
