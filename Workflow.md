@@ -26,6 +26,7 @@ module load bioinfo-tools
 module load FastQC
 module load trimmomatic/0.39
 which trimmomatic
+module load spades
 ```
 
 ## 1. Preprocessing
@@ -49,3 +50,28 @@ trimmomatic PE -threads 2 ${ILLUM_DATA}/E745-1.L500_SZAXPI015146-56_1_clean.fq.g
            ILLUMINACLIP:/sw/apps/bioinfo/trimmomatic/0.39/rackham/adapters/TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:20 MINLEN:30
 
 ```
+
+### Quality Control
+**Tool: FastQC**
+
+After trimming, the quality control step is repeated to check if the quality has improved. 
+
+`
+fastqc -o ${ANALYSIS_DIR}/01_preprocessing/ ${TRIM_DATA}/*
+`
+
+
+## 2. Genome Assembly
+
+### Illumina data
+**Tool: SPAdes**
+
+As the sequenced genome of E. faecium E745 is a clinical isolate, the flag '--isolate' is used to improve the running time and quality of the assembly. 
+
+```
+spades.py --pe1-1 ${TRIM_DATA}/E745-1.L500_SZAXPI015146-56_1P_clean.fq.gz --pe1-2 ${TRIM_DATA}/E745-1.L500_SZAXPI015146-56_2P_clean.fq.gz \
+    --isolate -o ${ANALYSIS_DIR}/02_genome_assembly/spades_output
+```
+
+### PacBio data
+**Tool: Canu**
