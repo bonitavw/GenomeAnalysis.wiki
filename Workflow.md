@@ -30,6 +30,7 @@ module load trimmomatic/0.39
 which trimmomatic
 module load spades
 module load quast
+module load prokka
 ```
 
 ## 1. Preprocessing
@@ -90,4 +91,10 @@ Quast can run both with and without a reference genome, but in this case, I chos
 
 ```
 quast.py ${ANALYSIS_DIR}/02_genome_assembly/canu_output/pacbio.contigs.fasta -r ${REFERENCE} -o ${ANALYSIS_DIR}/03_assembly_evaluation/quast_output_canu/
+```
+
+## 4. Genome Annotation
+**Tool: Prokka**
+```
+prokka ${ANALYSIS_DIR}/02_genome_assembly/canu_output/pacbio.contigs.fasta --outdir ${ANALYSIS_DIR}/04_genome_annotation/
 ```
