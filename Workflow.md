@@ -18,6 +18,7 @@ Variables that are used:
 ILLUM_DATA="/domus/h1/bonitavw/GenomeAnalysis/data/raw_data/genomics_data/Illumina"
 TRIM_DATA="/domus/h1/bonitavw/GenomeAnalysis/data/trimmed_data/genomics_data/Illumina"
 PACBIO_DATA="/domus/h1/bonitavw/GenomeAnalysis/data/raw_data/genomics_data/PacBio"
+REFERENCE="/domus/h1/bonitavw/GenomeAnalysis/data/raw_data/GCF_009734005.1_ASM973400v2_genomic.fna.gz"
 ANALYSIS_DIR="/domus/h1/bonitavw/GenomeAnalysis/analysis"
 ```
 
@@ -28,6 +29,7 @@ module load FastQC
 module load trimmomatic/0.39
 which trimmomatic
 module load spades
+module load quast
 ```
 
 ## 1. Preprocessing
@@ -79,4 +81,13 @@ spades.py --pe1-1 ${TRIM_DATA}/E745-1.L500_SZAXPI015146-56_1P_clean.fq.gz --pe1-
 
 ```
 canu -p pacbio -d ${ANALYSIS_DIR}/02_genome_assembly/canu_output/ genomeSize=2.8m useGrid=true gridOptions="-A uppmax2023-2-8 -t 05:00:00" -pacbio-raw ${PACBIO_DATA}/*.subreads.fastq.gz &>> mylogcanu
+```
+
+## 3. Genome Evaluation
+**Tool: Quast**
+
+Quast can run both with and without a reference genome, but in this case, I chose to work with a reference. It was downloaded from NCBI by selecting the 'Download sequences in FASTA format for [genome]'.  
+
+```
+quast.py ${ANALYSIS_DIR}/02_genome_assembly/canu_output/pacbio.contigs.fasta -r ${REFERENCE} -o ${ANALYSIS_DIR}/03_assembly_evaluation/quast_output_canu/
 ```
