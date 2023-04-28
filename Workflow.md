@@ -27,9 +27,9 @@ Modules:
 module load bioinfo-tools
 module load FastQC
 module load trimmomatic/0.39
-which trimmomatic
 module load spades
 module load quast
+module load MUMmer/3.23
 module load prokka
 ```
 
@@ -87,11 +87,26 @@ canu -p pacbio -d ${ANALYSIS_DIR}/02_genome_assembly/canu_output/ genomeSize=2.8
 ## 3. Genome Evaluation
 **Tool: Quast**
 
-Quast can run both with and without a reference genome, but in this case, I chose to work with a reference. It was downloaded from NCBI by selecting the 'Download sequences in FASTA format for [genome]'.  
+Quast can run both with and without a reference genome, but in this case, I chose to work with a reference. It was downloaded from NCBI by selecting the 'Download sequences in FASTA format for [genome]'. The tool was run on both the contig.fasta files from Canu and Spades, produced in the previous step. 
 
+Canu input file:
 ```
 quast.py ${ANALYSIS_DIR}/02_genome_assembly/canu_output/pacbio.contigs.fasta -r ${REFERENCE} -o ${ANALYSIS_DIR}/03_assembly_evaluation/quast_output_canu/
 ```
+
+Spades input file:
+```
+quast.py ${ANALYSIS_DIR}/02_genome_assembly/spades_output/contigs.fasta -r ${REFERENCE} -o ${ANALYSIS_DIR}/03_assembly_evaluation/quast_output_spades/
+```
+
+**Tool: MUMmerplot**
+```
+mummer -mum -b ${REFERENCE} ${ANALYSIS_DIR}/02_genome_assembly/canu_output/pacbio.contigs.fasta > ${ANALYSIS_DIR}/03_assembly_evaluation/mummerplot/output_canu.mum
+mummerplot -Q ${ANALYSIS_DIR}/02_genome_assembly/canu_output/pacbio.contigs.fasta -t png -p ${ANALYSIS_DIR}/03_assembly_evaluation/mummerplot/mummerplot_output_canu \
+${ANALYSIS_DIR}/03_assembly_evaluation/mummerplot/output_canu.mum
+
+```
+
 
 ## 4. Genome Annotation
 **Tool: Prokka**
