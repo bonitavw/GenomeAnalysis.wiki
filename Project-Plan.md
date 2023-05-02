@@ -28,7 +28,6 @@ During this project, there are two main checkpoints that need to be considered. 
 |  | Fasta | BCFtools | ~ 90 min | 14/4| 
 | Genome Annotation | Bacteria | Prokka | < 5 min | 14/4 | 
 | Alignment | DNA & bacterial RNA | BWA (paired-end reads) | ~ 30 min  | 2/5 |
-|  | DNA & bacterial RNA | BWA (single reads) | < 15 min  | 2/5 |
 | Comparative Genomics | Count features | Htseq (paired-end reads) | ~ 2-7 hours  |  2/5 | 
 | | Count features | Htseq (single reads) | < 10 min|  2/5 | 
 | | Comparison | Deseq2 | Variable |  2/5 | 
