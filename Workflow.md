@@ -87,7 +87,7 @@ canu -p pacbio -d ${ANALYSIS_DIR}/02_genome_assembly/canu_output/ genomeSize=2.8
 ## 3. Genome Evaluation
 **Tool: Quast**
 
-Quast can run both with and without a reference genome, but in this case, I chose to work with a reference. It was downloaded from NCBI by selecting the 'Download sequences in FASTA format for [genome]'. The tool was run on both the contig.fasta files from Canu and Spades, produced in the previous step. 
+Quast can run both with and without a reference genome, but in this case, I chose to work with a reference. As a reference, I used the genome of Enterococcus faecium found on NCBI. I downloaded the genome in fasta format (link: https://www.ncbi.nlm.nih.gov/genome/?term=Enterococcus%20faecium[Organism]&cmd=DetailsSearch).  The tool was run on both the contig.fasta files from Canu and Spades, produced in the previous step. 
 
 Canu input file:
 ```
@@ -106,6 +106,13 @@ mummerplot -Q ${ANALYSIS_DIR}/02_genome_assembly/canu_output/pacbio.contigs.fast
 ${ANALYSIS_DIR}/03_assembly_evaluation/mummerplot/output_canu.mum
 
 ```
+
+**Comparison**
+
+When looking at the output of Quast, and comparing both reports, I can note that the Canu assembly is better than the Spades assembly for the following reasons:
+-   Genome fraction: The Canu assembly has a higher genome fraction (84.942%) compared to the Spades assembly (81.566%).
+-    Largest alignment: The largest alignment in the Canu assembly (137,654) is significantly larger than the largest alignment in the Spades assembly (78,437). 
+-    NGA50 and LGA50: The Canu assembly has a higher NGA50 (29,113) and a lower LGA50 (27) compared to the Spades assembly (NGA50: 23,387, LGA50: 36). This means that the Canu assembly has longer, more contiguous sequences that cover the same fraction of the reference genome.
 
 
 ## 4. Genome Annotation
