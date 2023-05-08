@@ -120,3 +120,19 @@ When looking at the output of Quast, and comparing both reports, I can note that
 ```
 prokka ${ANALYSIS_DIR}/02_genome_assembly/canu_output/pacbio.contigs.fasta --outdir ${ANALYSIS_DIR}/04_genome_annotation/
 ```
+
+## 5. Alignment
+**Tool: BWA**
+
+
+
+## 6. Comparative Genomics
+**Tool: HTSeq**
+
+The tool HTSeq is used to count the number of reads that map on the genomic features. It requires the BAM alignment files to be sorted and the features file (.gff) stripped from nucleotide sequences. The features file contains information about genomic features, such as gene locations and annotations. It can be downloaded from NCBI, but in this case the .gff file was produced during annotation. 
+
+```
+htseq-count --format=bam --order=pos --stranded=no --type=gene \
+            --idattr=ID --mode=union \
+            ${BAM_FILE} ${GFF_FILE} > ${COUNT_FILE}
+```
