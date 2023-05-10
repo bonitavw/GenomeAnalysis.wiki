@@ -31,6 +31,9 @@ module load spades
 module load quast
 module load MUMmer/3.23
 module load prokka
+module load bwa
+module load samtools
+module load htseq
 ```
 
 ## 1. Preprocessing
@@ -40,9 +43,9 @@ module load prokka
 
 To check the quality of the data, the program 'fastqc' is used both before and after trimming. It uses the basic settings, only adding the '-o' to specify in which directory the output file will be created. Once the program is finished, it creates an HTML file for each fastq file, displaying the quality of the reads. 
 
-`
+```
 fastqc -o ${ANALYSIS_DIR}/01_preprocessing/ ${ILLUM_DATA}/*
-`
+```
 
 ### Trimming
 **Tool: Trimmomatic**
@@ -60,9 +63,9 @@ trimmomatic PE -threads 2 ${ILLUM_DATA}/E745-1.L500_SZAXPI015146-56_1_clean.fq.g
 
 After trimming, the quality control step is repeated to check if the quality has improved. 
 
-`
+```
 fastqc -o ${ANALYSIS_DIR}/01_preprocessing/ ${TRIM_DATA}/*
-`
+```
 
 
 ## 2. Genome Assembly
@@ -124,6 +127,17 @@ prokka ${ANALYSIS_DIR}/02_genome_assembly/canu_output/pacbio.contigs.fasta --out
 ## 5. Alignment
 **Tool: BWA**
 
+```
+DIR="Serum"
+FILE="ERR1797969"
+
+PASS1="/proj/genomeanalysis2023/Genome_Analysis/1_Zhang_2017/transcriptomics_data/RNA-Seq_${DIR}/trim_paired_${FILE}_pass_1.fastq.gz"
+PASS2="/proj/genomeanalysis2023/Genome_Analysis/1_Zhang_2017/transcriptomics_data/RNA-Seq_${DIR}/trim_paired_${FILE}_pass_2.fastq.gz"
+
+bwa mem ${ANALYSIS_DIR}/02_genome_assembly/canu_output/pacbio.contigs.fasta ${PASS1} ${PASS2} | samtools view -b | samtools sort \
+-o ${ANALYSIS_DIR}/05_alignment/${DIR}/trim_paired_${FILE}_aligned.bam
+samtools index ${ANALYSIS_DIR}/05_alignment/${DIR}/trim_paired_${FILE}_aligned.bam
+```
 
 
 ## 6. Comparative Genomics
@@ -132,7 +146,12 @@ prokka ${ANALYSIS_DIR}/02_genome_assembly/canu_output/pacbio.contigs.fasta --out
 The tool HTSeq is used to count the number of reads that map on the genomic features. It requires the BAM alignment files to be sorted and the features file (.gff) stripped from nucleotide sequences. The features file contains information about genomic features, such as gene locations and annotations. It can be downloaded from NCBI, but in this case the .gff file was produced during annotation. 
 
 ```
-htseq-count --format=bam --order=pos --stranded=no --type=gene \
-            --idattr=ID --mode=union \
-            ${BAM_FILE} ${GFF_FILE} > ${COUNT_FILE}
+DIR="BH"
+FILE="ERR1797974"
+
+BAM_FILE="/domus/h1/bonitavw/GenomeAnalysis/analysis/05_alignment/${DIR}/trim_paired_${FILE}_aligned.bam"
+GFF_FILE="/domus/h1/bonitavw/GenomeAnalysis/analysis/04_genome_annotation/GFF_file.gff"
+COUNT_FILE="/domus/h1/bonitavw/GenomeAnalysis/analysis/06_comparative_genomics/htseq_counts_${DIR}_${FILE}.txt"
+
+htseq-count --format=bam --i=locus_tag --type=CDS ${BAM_FILE} ${GFF_FILE} > ${COUNT_FILE}
 ```
