@@ -38,8 +38,8 @@ module load htseq
 
 ## 1. Preprocessing
 
-### Quality Control
-**Tool: FastQC**
+### FastQC
+**Quality Control**
 
 To check the quality of the data, the program 'fastqc' is used both before and after trimming. It uses the basic settings, only adding the '-o' to specify in which directory the output file will be created. Once the program is finished, it creates an HTML file for each fastq file, displaying the quality of the reads. 
 
@@ -47,8 +47,8 @@ To check the quality of the data, the program 'fastqc' is used both before and a
 fastqc -o ${ANALYSIS_DIR}/01_preprocessing/ ${ILLUM_DATA}/*
 ```
 
-### Trimming
-**Tool: Trimmomatic**
+### Trimmomatic
+**Trimming**
 
 ```
 trimmomatic PE -threads 2 ${ILLUM_DATA}/E745-1.L500_SZAXPI015146-56_1_clean.fq.gz ${ILLUM_DATA}/E745-1.L500_SZAXPI015146-56_2_clean.fq.gz \
@@ -58,8 +58,8 @@ trimmomatic PE -threads 2 ${ILLUM_DATA}/E745-1.L500_SZAXPI015146-56_1_clean.fq.g
 
 ```
 
-### Quality Control
-**Tool: FastQC**
+### FastQC
+**Quality Control**
 
 After trimming, the quality control step is repeated to check if the quality has improved. 
 
@@ -70,8 +70,8 @@ fastqc -o ${ANALYSIS_DIR}/01_preprocessing/ ${TRIM_DATA}/*
 
 ## 2. Genome Assembly
 
-### Illumina data
-**Tool: SPAdes**
+### SPAdes
+**Illumina data**
 
 As the sequenced genome of E. faecium E745 is a clinical isolate, the flag '--isolate' is used to improve the running time and quality of the assembly. 
 
@@ -80,15 +80,15 @@ spades.py --pe1-1 ${TRIM_DATA}/E745-1.L500_SZAXPI015146-56_1P_clean.fq.gz --pe1-
     --isolate -o ${ANALYSIS_DIR}/02_genome_assembly/spades_output
 ```
 
-### PacBio data
-**Tool: Canu**
+### Canu
+**PacBio data**
 
 ```
 canu -p pacbio -d ${ANALYSIS_DIR}/02_genome_assembly/canu_output/ genomeSize=2.8m useGrid=true gridOptions="-A uppmax2023-2-8 -t 05:00:00" -pacbio-raw ${PACBIO_DATA}/*.subreads.fastq.gz &>> mylogcanu
 ```
 
 ## 3. Genome Evaluation
-**Tool: Quast**
+### Quast
 
 Quast can run both with and without a reference genome, but in this case, I chose to work with a reference. As a reference, I used the genome of Enterococcus faecium found on NCBI. I downloaded the genome in fasta format (link: https://www.ncbi.nlm.nih.gov/genome/?term=Enterococcus%20faecium[Organism]&cmd=DetailsSearch).  The tool was run on both the contig.fasta files from Canu and Spades, produced in the previous step. 
 
@@ -102,7 +102,7 @@ Spades input file:
 quast.py ${ANALYSIS_DIR}/02_genome_assembly/spades_output/contigs.fasta -r ${REFERENCE} -o ${ANALYSIS_DIR}/03_assembly_evaluation/quast_output_spades/
 ```
 
-**Tool: MUMmerplot**
+### MUMmerplot
 ```
 mummer -mum -b ${REFERENCE} ${ANALYSIS_DIR}/02_genome_assembly/canu_output/pacbio.contigs.fasta > ${ANALYSIS_DIR}/03_assembly_evaluation/mummerplot/output_canu.mum
 mummerplot -Q ${ANALYSIS_DIR}/02_genome_assembly/canu_output/pacbio.contigs.fasta -t png -p ${ANALYSIS_DIR}/03_assembly_evaluation/mummerplot/mummerplot_output_canu \
@@ -110,7 +110,7 @@ ${ANALYSIS_DIR}/03_assembly_evaluation/mummerplot/output_canu.mum
 
 ```
 
-**Comparison**
+### Comparison
 
 When looking at the output of Quast, and comparing both reports, I can note that the Canu assembly is better than the Spades assembly for the following reasons:
 -   Genome fraction: The Canu assembly has a higher genome fraction (84.942%) compared to the Spades assembly (81.566%).
@@ -119,13 +119,13 @@ When looking at the output of Quast, and comparing both reports, I can note that
 
 
 ## 4. Genome Annotation
-**Tool: Prokka**
+### Prokka
 ```
 prokka ${ANALYSIS_DIR}/02_genome_assembly/canu_output/pacbio.contigs.fasta --outdir ${ANALYSIS_DIR}/04_genome_annotation/
 ```
 
 ## 5. Alignment
-**Tool: BWA**
+### BWA
 
 ```
 DIR="Serum"
@@ -141,7 +141,7 @@ samtools index ${ANALYSIS_DIR}/05_alignment/${DIR}/trim_paired_${FILE}_aligned.b
 
 
 ## 6. Comparative Genomics
-**Tool: HTSeq**
+### HTSeq
 
 The tool HTSeq is used to count the number of reads that map on the genomic features. It requires the BAM alignment files to be sorted and the features file (.gff) stripped from nucleotide sequences. The features file contains information about genomic features, such as gene locations and annotations. It can be downloaded from NCBI, but in this case the .gff file was produced during annotation. 
 
