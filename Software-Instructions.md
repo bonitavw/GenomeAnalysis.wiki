@@ -201,15 +201,6 @@ resFilt <- res[which(res$padj < 0.05 & abs(res$log2FoldChange) > 1),]
 topGenes <- head(resFilt[order(resFilt$padj),], n=20)
 write.table(topGenes, file = "/domus/h1/bonitavw/GenomeAnalysis/analysis/06_comparative_genomics/topGenes.txt", sep = "\t", quote = FALSE)
 ```
-The top 5 genes are:
-| gene           | baseMean         | log2FoldChange    | lfcSE              | stat              | pvalue | padj |
-|----------------|------------------|-------------------|--------------------|-------------------|--------|------|
-| EJCDLKNP_00047 | 6620.53028080524 | 2.328629700876    | 0.0594933368350068 | 39.1410168727635  | 0      | 0    |
-| EJCDLKNP_00099 | 7656.56822325175 | 3.83753295267185  | 0.0616138805548659 | 62.2835782799722  | 0      | 0    |
-| EJCDLKNP_00122 | 122502.597806576 | 3.0887344250216   | 0.0548943078150024 | 56.2669345504974  | 0      | 0    |
-| EJCDLKNP_00127 | 56983.1337153985 | -2.80404516667345 | 0.0590787467629699 | -47.4628410437271 | 0      | 0    |
-| EJCDLKNP_00143 | 4863.43424612287 | 2.59243847446843  | 0.0661380187386431 | 39.1974014932764  | 0      | 0    |
-
 
 ```
 ## make the MA plot
@@ -218,7 +209,6 @@ res <- lfcShrink(dds, coef="condition_Serum_vs_BH", type="apeglm")
 plotMA(res, main="MA Plot", ylim=c(-2,2))
 dev.off()
 ```
-![MAplot](https://github.com/bonitavw/GenomeAnalysis/blob/main/analysis/06_comparative_genomics/MAplot.png)
 
 ```
 ## make the histogram
@@ -227,7 +217,7 @@ hist(res$pvalue[res$baseMean > 1], breaks = 0:20/20,
      col = "grey50", border = "white")
 dev.off()
 ```
-![histogram](https://github.com/bonitavw/GenomeAnalysis/blob/main/analysis/06_comparative_genomics/histogram.png)
+
 
 
 ```
@@ -243,5 +233,3 @@ pheatmap(mat, annotation_col = anno)
 
 dev.off()
 ```
-
-![heatmap](https://github.com/bonitavw/GenomeAnalysis/blob/main/analysis/06_comparative_genomics/heatmap.png)
