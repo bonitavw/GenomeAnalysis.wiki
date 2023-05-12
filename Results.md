@@ -8,6 +8,7 @@ When looking at the output of Quast, and comparing both reports, I can note that
 
 ## 6. Comparative Genomics
 Top 20 genes:
+
 | ID             | baseMean         | log2FoldChange    | lfcSE              | stat              | pvalue | padj |  annotation |
 |----------------|------------------|-------------------|--------------------|-------------------|--------|------|-------------|
 | EJCDLKNP_00047 | 6620.53028080524 | 2.328629700876    | 0.0594933368350068 | 39.1410168727635  | 0      | 0    | hypothetical protein |
