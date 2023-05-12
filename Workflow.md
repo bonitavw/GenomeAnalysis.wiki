@@ -213,28 +213,26 @@ The top 5 genes are:
 
 ```
 ## make the MA plot
-pdf("/domus/h1/bonitavw/GenomeAnalysis/analysis/06_comparative_genomics/MAplot.pdf")
+png("/domus/h1/bonitavw/GenomeAnalysis/analysis/06_comparative_genomics/MAplot.png")
 res <- lfcShrink(dds, coef="condition_Serum_vs_BH", type="apeglm")
 plotMA(res, main="MA Plot", ylim=c(-2,2))
 dev.off()
 ```
-
-![MAplot](https://github.com/bonitavw/GenomeAnalysis/blob/main/analysis/06_comparative_genomics/MAplot.pdf)
-
+![MAplot](https://github.com/bonitavw/GenomeAnalysis/blob/main/analysis/06_comparative_genomics/MAplot.png)
 
 ```
 ## make the histogram
-pdf("/domus/h1/bonitavw/GenomeAnalysis/analysis/06_comparative_genomics/histogram.pdf")
+png("/domus/h1/bonitavw/GenomeAnalysis/analysis/06_comparative_genomics/histogram.png")
 hist(res$pvalue[res$baseMean > 1], breaks = 0:20/20,
      col = "grey50", border = "white")
 dev.off()
 ```
-![histogram](https://github.com/bonitavw/GenomeAnalysis/blob/main/analysis/06_comparative_genomics/histogram.pdf)
+![histogram](https://github.com/bonitavw/GenomeAnalysis/blob/main/analysis/06_comparative_genomics/histogram.png)
 
 
 ```
 ## make the heatmap
-pdf("/domus/h1/bonitavw/GenomeAnalysis/analysis/06_comparative_genomics/heatmap.pdf")
+png("/domus/h1/bonitavw/GenomeAnalysis/analysis/06_comparative_genomics/heatmap.png")
 
 topVarGenes <- head(order(rowVars(assay(rlog(dds))), decreasing = TRUE), 20)
 mat <- assay(rlog(dds))[ topVarGenes, ]
@@ -246,4 +244,4 @@ pheatmap(mat, annotation_col = anno)
 dev.off()
 ```
 
-![heatmap](https://github.com/bonitavw/GenomeAnalysis/blob/main/analysis/06_comparative_genomics/heatmap.pdf)
+![heatmap](https://github.com/bonitavw/GenomeAnalysis/blob/main/analysis/06_comparative_genomics/heatmap.png)
