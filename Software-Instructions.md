@@ -1,5 +1,8 @@
 ## General
 
+This Wiki page provides an overview of the commands and options that are used in this Genome Analysis project. The analysis is performed on the computational cluster of Uppsala University, making use of sbatch scripts to be able to continue running the scripts while not being connected to the cluster. 
+
+Header:
 ```
 #!/bin/bash -l
 #SBATCH -A uppmax2023-2-8
@@ -13,7 +16,7 @@
 #SBATCH --mail-user vanwaardenburgbonita@gmail.com
 ```
 
-Variables that are used:
+Global variables:
 ```
 ILLUM_DATA="/domus/h1/bonitavw/GenomeAnalysis/data/raw_data/genomics_data/Illumina"
 TRIM_DATA="/domus/h1/bonitavw/GenomeAnalysis/data/trimmed_data/genomics_data/Illumina"
@@ -22,7 +25,7 @@ REFERENCE="/domus/h1/bonitavw/GenomeAnalysis/data/raw_data/GCF_009734005.1_ASM97
 ANALYSIS_DIR="/domus/h1/bonitavw/GenomeAnalysis/analysis"
 ```
 
-Modules:
+Modules that have to be loaded:
 ```
 module load bioinfo-tools
 module load FastQC
