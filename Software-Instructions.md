@@ -109,11 +109,19 @@ quast.py ${ANALYSIS_DIR}/02_genome_assembly/spades_output/contigs.fasta -r ${REF
 ```
 
 ### MUMmerplot
-```
-mummer -mum -b ${REFERENCE} ${ANALYSIS_DIR}/02_genome_assembly/canu_output/pacbio.contigs.fasta > ${ANALYSIS_DIR}/03_assembly_evaluation/mummerplot/output_canu.mum
-mummerplot -Q ${ANALYSIS_DIR}/02_genome_assembly/canu_output/pacbio.contigs.fasta -t png -p ${ANALYSIS_DIR}/03_assembly_evaluation/mummerplot/mummerplot_output_canu \
-${ANALYSIS_DIR}/03_assembly_evaluation/mummerplot/output_canu.mum
 
+Canu input file:
+```
+mummer -mum -b ${REFERENCE} ${ANALYSIS_DIR}/02_genome_assembly/canu_output/pacbio.contigs.fasta > ${ANALYSIS_DIR}/03_assembly_evaluation/mummerplot_output_canu/output_canu.mum
+mummerplot -Q ${ANALYSIS_DIR}/02_genome_assembly/canu_output/pacbio.contigs.fasta -t png -p ${ANALYSIS_DIR}/03_assembly_evaluation/mummerplot_output_canu/mummerplot_output_canu \
+${ANALYSIS_DIR}/03_assembly_evaluation/mummerplot_output_canu/output_canu.mum
+```
+
+SPAdes input file:
+```
+mummer -mum -b ${REFERENCE} ${ANALYSIS_DIR}/02_genome_assembly/spades_output/contigs.fasta > ${ANALYSIS_DIR}/03_assembly_evaluation/mummerplot_output_spades/output_spades.mum
+mummerplot -Q ${ANALYSIS_DIR}/02_genome_assembly/spades_output/contigs.fasta -t png -p ${ANALYSIS_DIR}/03_assembly_evaluation/mummerplot_output_spades/mummerplot_output_spades \
+${ANALYSIS_DIR}/03_assembly_evaluation/mummerplot_output_spades/output_spades.mum
 ```
 
 ## 4. Genome Annotation
