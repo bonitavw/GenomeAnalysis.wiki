@@ -37,7 +37,7 @@ When looking at the output of Quast, and comparing both reports, I can note that
 
 | Canu | Spades|
 |---------|---------|
-| <img src="https://github.com/bonitavw/GenomeAnalysis/blob/main/analysis/03_assembly_evaluation/mummerplot/mummerplot_output_canu.png"> | <img src="https://github.com/bonitavw/GenomeAnalysis/blob/main/analysis/03_assembly_evaluation/mummerplot_output_spades/mummerplot_output_spades.png" >|
+| <img src="https://github.com/bonitavw/GenomeAnalysis/blob/main/analysis/03_assembly_evaluation/mummerplot_output_canu/mummerplot_output_canu.png" > | <img src="https://github.com/bonitavw/GenomeAnalysis/blob/main/analysis/03_assembly_evaluation/mummerplot_output_spades/mummerplot_output_spades.png" >|
 
 
 ## 4. Genome Annotation
