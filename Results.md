@@ -62,6 +62,37 @@ Canu:
 | tig00000012 | 4226    |
 
 
+Grep search on the word 'resistance' in the .gff file:
+| Contig      | ID             | Gene   | Product                                                                         |
+|-------------|----------------|--------|---------------------------------------------------------------------------------|
+| tig00000001 | EJCDLKNP_00358 | ohrR   | Organic hydroperoxide resistance transcriptional regulator                      |
+| tig00000001 | EJCDLKNP_00359 | ohrA   | Organic hydroperoxide resistance protein OhrA                                   |
+| tig00000001 | EJCDLKNP_00480 | tetA   | Tetracycline resistance protein%2C class C                                      |
+| tig00000001 | EJCDLKNP_00629 | fosX   | Fosfomycin resistance protein FosX                                              |
+| tig00000001 | EJCDLKNP_01045 | lnrL   | Linearmycin resistance ATP-binding protein LnrL                                 |
+| tig00000001 | EJCDLKNP_01176 | bmr3   | Multidrug resistance protein 3                                                  |
+| tig00000001 | EJCDLKNP_01878 | ohrB_1 | Organic hydroperoxide resistance protein OhrB                                   |
+| tig00000001 | EJCDLKNP_02581 | yheI   | putative multidrug resistance ABC transporter ATP-binding/permease protein YheI |
+| tig00000001 | EJCDLKNP_02582 | yheH   | putative multidrug resistance ABC transporter ATP-binding/permease protein YheH |
+| tig00000002 | EJCDLKNP_02795 | ohrB_2 | Organic hydroperoxide resistance protein OhrB                                   |
+| tig00000005 | EJCDLKNP_03039 | vanA_1 | Vancomycin/teicoplanin A-type resistance protein VanA                           |
+| tig00000005 | EJCDLKNP_03079 | vanA_2 | Vancomycin/teicoplanin A-type resistance protein VanA                           |
+
+notice the word 'efflux'.
+Grep search on the word 'drug' in the .gff file:
+| Contig      | ID             | Gene   | Product                                                                         |
+|-------------|----------------|--------|---------------------------------------------------------------------------------|
+| tig00000001 | EJCDLKNP_01134 | NA     | Putative multidrug export ATP-binding/permease protein                          |
+| tig00000001 | EJCDLKNP_01176 | bmr3   | Multidrug resistance protein 3                                                  |
+| tig00000001 | EJCDLKNP_01279 | yfmO_1 | Multidrug efflux protein YfmO                                                   |
+| tig00000001 | EJCDLKNP_01280 | yfmO_2 | Multidrug efflux protein YfmO                                                   |
+| tig00000001 | EJCDLKNP_01768 | NA     | Multidrug efflux system permease protein                                        |
+| tig00000001 | EJCDLKNP_01769 | NA     | Multidrug efflux system ATP-binding protein                                     |
+| tig00000001 | EJCDLKNP_01792 | emrB   | Multidrug export protein EmrB                                                   |
+| tig00000001 | EJCDLKNP_02581 | yheI   | putative multidrug resistance ABC transporter ATP-binding/permease protein YheI |
+| tig00000001 | EJCDLKNP_02582 | yheH   | putative multidrug resistance ABC transporter ATP-binding/permease protein YheH |
+
+
 ## 6. Comparative Genomics
 Top 20 genes:
 | ID             | baseMean         | log2FoldChange    | lfcSE              | stat              | annotation                                    |
