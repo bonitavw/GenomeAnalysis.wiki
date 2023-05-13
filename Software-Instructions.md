@@ -46,7 +46,7 @@ module load R_packages/4.1.1
 ### FastQC
 **Quality Control**
 
-To check the quality of the data, the program 'fastqc' is used both before and after trimming. It uses the basic settings, only adding the '-o' to specify in which directory the output file will be created. Once the program is finished, it creates an HTML file for each fastq file, displaying the quality of the reads. 
+To check the quality of the data, the program 'fastqc' is used both before and after trimming. It uses the basic settings, only adding the '-o' to specify in which directory the output file will be created. Once the program is finished, it has created an HTML file and zipped directory for each fastq file, displaying the quality of the reads. 
 
 ```
 fastqc -o ${ANALYSIS_DIR}/01_preprocessing/ ${ILLUM_DATA}/*
@@ -55,6 +55,7 @@ fastqc -o ${ANALYSIS_DIR}/01_preprocessing/ ${ILLUM_DATA}/*
 ### Trimmomatic
 **Trimming**
 
+Trimmomatic is used to trim the reads to prepare them for downstream analysis. It removes the adapters that were added during the sequencing process and trims the reads based on quality scores. To assess the quality of the reads, a sliding window method is applied. In this case, there was chosen for a  sliding window of 4:20, meaning that it checks 4 bases (the window) and cuts when the average quality drops below 20. The option 'PE' specifies that the input data is paired-end. 
 ```
 trimmomatic PE -threads 2 ${ILLUM_DATA}/E745-1.L500_SZAXPI015146-56_1_clean.fq.gz ${ILLUM_DATA}/E745-1.L500_SZAXPI015146-56_2_clean.fq.gz \
               ${TRIM_DATA}/E745-1.L500_SZAXPI015146-56_1P_clean.fq.gz ${TRIM_DATA}/E745-1.L500_SZAXPI015146-56_1U_clean.fq.gz \
@@ -78,7 +79,7 @@ fastqc -o ${ANALYSIS_DIR}/01_preprocessing/ ${TRIM_DATA}/*
 ### SPAdes
 **Illumina data**
 
-As the sequenced genome of E. faecium E745 is a clinical isolate, the flag '--isolate' is used to improve the running time and quality of the assembly. 
+SPAdes is a genome assembly algorithm designed for bacterial data. It works with Illumina reads and is able to work with single- and paired-end reads. As the sequenced genome of E. faecium E745 is a clinical isolate, the flag '--isolate' is used to improve the running time and quality of the assembly. 
 
 ```
 spades.py --pe1-1 ${TRIM_DATA}/E745-1.L500_SZAXPI015146-56_1P_clean.fq.gz --pe1-2 ${TRIM_DATA}/E745-1.L500_SZAXPI015146-56_2P_clean.fq.gz \
@@ -154,77 +155,16 @@ htseq-count --format=bam --i=locus_tag --type=CDS ${BAM_FILE} ${GFF_FILE} > ${CO
 ```
 
 ### DESeq2
+
+The sbatch script calls the Rscript 'R_DESeq2_analysis.R', which performs the actual differential expression analysis. To handle the libraries and output files, the option -e is applied. 
+In total, the R script generates 5 files:
+* topGenes.txt
+* upreg_genes.txt
+* downreg_genes.txt
+* MAplot.png
+* heatmap.png
+
 The sbatch script:
 ```
 Rscript -e 'library("DESeq2"); sink("/domus/h1/bonitavw/GenomeAnalysis/analysis/06_comparative_genomics/topGenes.txt"); source("R_DESeq2_analysis.R")'
-```
-
-The R script:
-```
-#!/usr/bin/env Rscript
-
-library("DESeq2")
-library("apeglm")
-library(ggplot2)
-library(pheatmap)
-```
-
-```
-directory <- "/domus/h1/bonitavw/GenomeAnalysis/analysis/06_comparative_genomics/htseq_counts/"
-
-serum_files <- grep("Serum", list.files(directory), value=TRUE)
-BH_files <- grep("BH", list.files(directory), value=TRUE)
-
-serum_samples <- sub("_Serum.txt", "", serum_files)
-BH_samples <- sub("_BH.txt", "", BH_files)
-
-serum_conditions <- rep("Serum", length(serum_samples))
-BH_conditions <- rep("BH", length(BH_samples))
-
-sampleTable <- DataFrame(sampleName = c(BH_samples, serum_samples),
-                         fileName = c(BH_files, serum_files),
-                         condition = factor(c(BH_conditions, serum_conditions)))
-
-ddsHTSeq <- DESeqDataSetFromHTSeqCount(sampleTable = sampleTable, directory = directory, design = ~condition)
-dds <- DESeq(ddsHTSeq)
-```
-
-```
-res <- results(dds)
-resFilt <- res[which(res$padj < 0.05 & abs(res$log2FoldChange) > 1),]
-
-topGenes <- head(resFilt[order(resFilt$padj),], n=20)
-write.table(topGenes, file = "/domus/h1/bonitavw/GenomeAnalysis/analysis/06_comparative_genomics/topGenes.txt", sep = "\t", quote = FALSE)
-```
-
-```
-## make the MA plot
-png("/domus/h1/bonitavw/GenomeAnalysis/analysis/06_comparative_genomics/MAplot.png")
-res <- lfcShrink(dds, coef="condition_Serum_vs_BH", type="apeglm")
-plotMA(res, main="MA Plot", ylim=c(-2,2))
-dev.off()
-```
-
-```
-## make the histogram
-png("/domus/h1/bonitavw/GenomeAnalysis/analysis/06_comparative_genomics/histogram.png")
-hist(res$pvalue[res$baseMean > 1], breaks = 0:20/20,
-     col = "grey50", border = "white")
-dev.off()
-```
-
-
-
-```
-## make the heatmap
-png("/domus/h1/bonitavw/GenomeAnalysis/analysis/06_comparative_genomics/heatmap.png")
-
-topVarGenes <- head(order(rowVars(assay(rlog(dds))), decreasing = TRUE), 20)
-mat <- assay(rlog(dds))[ topVarGenes, ]
-mat <- mat - rowMeans(mat)
-anno <- as.data.frame(colData(rlog(dds))[, c("condition","sizeFactor")])
-
-pheatmap(mat, annotation_col = anno)
-
-dev.off()
 ```
