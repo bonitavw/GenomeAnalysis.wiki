@@ -11,7 +11,7 @@
 ## 3. Genome Evaluation
 
 ### Quast
-| Genome statistics           | Canu    | Quast    |
+| Genome statistics           | Canu    | Spades   |
 |-----------------------------|---------|----------|
 | Genome fraction (%)         | 84.942  | 81.566   |
 | Duplication ratio           | 1.04    | 1.004    |
@@ -34,8 +34,11 @@ When looking at the output of Quast, and comparing both reports, I can note that
 * NGA50 and LGA50: The Canu assembly has a higher NGA50 (29,113) and a lower LGA50 (27) compared to the Spades assembly (NGA50: 23,387, LGA50: 36). This means that the Canu assembly has longer, more contiguous sequences that cover the same fraction of the reference genome.
 
 ### Mummerplot
-Canu:
-<img src="https://github.com/bonitavw/GenomeAnalysis/blob/main/analysis/03_assembly_evaluation/mummerplot/mummerplot_output_canu.png" width=50% height=50%>
+
+| Canu | Spades|
+|---------|---------|
+| <img src="https://github.com/bonitavw/GenomeAnalysis/blob/main/analysis/03_assembly_evaluation/mummerplot/mummerplot_output_canu.png"> | <img src="https://github.com/bonitavw/GenomeAnalysis/blob/main/analysis/03_assembly_evaluation/mummerplot_output_spades/mummerplot_output_spades.png" >|
+
 
 ## 4. Genome Annotation
 
