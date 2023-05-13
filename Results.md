@@ -1,3 +1,13 @@
+## 1. Preprocessing
+### Quality control, a comparison from before and after trimming
+
+
+|             |  Before trimming          |  After trimming
+|:-----------:|:-------------------------:|:-------------------------:
+| Read File 1 | ![fastqc_1](https://github.com/bonitavw/GenomeAnalysis/assets/45999599/0b47fede-1e43-41ce-b0d6-46231778efad)  |  ![fastqc_1p](https://github.com/bonitavw/GenomeAnalysis/assets/45999599/9a847a5e-e49f-481a-a008-4e8c2e8380ac)
+| Read File 2 | ![fastqc_2](https://github.com/bonitavw/GenomeAnalysis/assets/45999599/19c246e4-8765-45d3-b959-1e6936713ac1)  |  ![fastqc_2p](https://github.com/bonitavw/GenomeAnalysis/assets/45999599/8c8e2840-8c01-4c7f-bc8f-01959829e21d)
+
+
 ## 3. Genome Evaluation
 **Comparison**
 
