@@ -9,12 +9,58 @@
 
 
 ## 3. Genome Evaluation
-**Comparison**
+
+### Quast
+| Genome statistics           | Canu    | Quast    |
+|-----------------------------|---------|----------|
+| Genome fraction (%)         | 84.942  | 81.566   |
+| Duplication ratio           | 1.04    | 1.004    |
+| Largest alignment           | 137654  | 78437    |
+| Total aligned length        | 2577175 | 2383583  |
+| NGA50                       | 29113   | 23387    |
+| LGA50                       | 27      | 36       |
+| # misassemblies             | 189     | 70       |
+| Misassembled contigs length | 2762476 | 1909199  |
+| # mismatches per 100 kbp    | 390.14  | 359.33   |
+| # indels per 100 kbp        | 20      | 13.9     |
+| # contigs                   | 10      | 191      |
+| Largest contig              | 2762476 | 114283   |
+| Total length                | 3115044 | 2929089  |
+
 
 When looking at the output of Quast, and comparing both reports, I can note that the Canu assembly is better than the Spades assembly for the following reasons:
 * Genome fraction: The Canu assembly has a higher genome fraction (84.942%) compared to the Spades assembly (81.566%).
 * Largest alignment: The largest alignment in the Canu assembly (137,654) is significantly larger than the largest alignment in the Spades assembly (78,437).
 * NGA50 and LGA50: The Canu assembly has a higher NGA50 (29,113) and a lower LGA50 (27) compared to the Spades assembly (NGA50: 23,387, LGA50: 36). This means that the Canu assembly has longer, more contiguous sequences that cover the same fraction of the reference genome.
+
+### Mummerplot
+Canu:
+<img src="https://github.com/bonitavw/GenomeAnalysis/blob/main/analysis/03_assembly_evaluation/mummerplot/mummerplot_output_canu.png" width=50% height=50%>
+
+## 4. Genome Annotation
+
+| Type    | Count   |
+|---------|---------|
+| contigs | 10      |
+| bases   | 3115044 |
+| CDS     | 3093    |
+| rRNA    | 18      |
+| tRNA    | 70      |
+| tmRNA   | 1       |
+
+| Contig      | Count   |
+|-------------|---------|
+| tig00000001 | 2762476 |
+| tig00000002 | 199383  |
+| tig00000003 | 22773   |
+| tig00000004 | 14735   |
+| tig00000005 | 40014   |
+| tig00000006 | 15014   |
+| tig00000007 | 16045   |
+| tig00000008 | 15429   |
+| tig00000009 | 24949   |
+| tig00000012 | 4226    |
+
 
 ## 6. Comparative Genomics
 Top 20 genes:
