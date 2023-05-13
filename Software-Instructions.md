@@ -89,13 +89,13 @@ spades.py --pe1-1 ${TRIM_DATA}/E745-1.L500_SZAXPI015146-56_1P_clean.fq.gz --pe1-
 ### Canu
 **PacBio data**
 
+Canu is designed to be used with high-noise single-molecule sequencing techniques, such as PacBio reads. Before performing the genome assembly, it corrects the errors in the long reads, trims them and at last, assembles them. 
 ```
 canu -p pacbio -d ${ANALYSIS_DIR}/02_genome_assembly/canu_output/ genomeSize=2.8m useGrid=true gridOptions="-A uppmax2023-2-8 -t 05:00:00" -pacbio-raw ${PACBIO_DATA}/*.subreads.fastq.gz &>> mylogcanu
 ```
 
 ## 3. Genome Evaluation
 ### Quast
-
 Quast can run both with and without a reference genome, but in this case, I chose to work with a reference. As a reference, I used the genome of Enterococcus faecium found on NCBI. I downloaded the genome in fasta format (link: https://www.ncbi.nlm.nih.gov/genome/?term=Enterococcus%20faecium[Organism]&cmd=DetailsSearch).  The tool was run on both the contig.fasta files from Canu and Spades, produced in the previous step. 
 
 Canu input file:
@@ -118,12 +118,15 @@ ${ANALYSIS_DIR}/03_assembly_evaluation/mummerplot/output_canu.mum
 
 ## 4. Genome Annotation
 ### Prokka
+Prokka is a popular annotation tool for bacterial genomes. As input, it uses the assembled genome sequence produced by Canu. It provides both a structural and functional annotation, with a General Feature Format (.gff) annotation file, and FASTA files as a result. 
+
 ```
 prokka ${ANALYSIS_DIR}/02_genome_assembly/canu_output/pacbio.contigs.fasta --outdir ${ANALYSIS_DIR}/04_genome_annotation/
 ```
 
 ## 5. Alignment
 ### BWA
+The Burrows-Wheeler Alignment (BWA) tool is used for mapping sequencing reads to a reference genome. After the alignment, the output file is converted into BAM format and sorted. The index file is created to make data retrieval faster and more efficient. This alignment step is repeated multiple times, each time on a different set of paired-end reads.   
 
 ```
 DIR="Serum"
