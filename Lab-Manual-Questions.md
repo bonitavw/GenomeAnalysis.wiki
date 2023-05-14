@@ -42,12 +42,20 @@ problems during subsequent analyses?
 you get any)?
 - What intermediate steps generate informative output about the assembly?
 - How many contigs do you expect? How many do you obtain?
+
 - What is the difference between a ‘contig’ and a ‘unitig’?
+> A contig is formed by aligning and overlapping short DNA fragments, merging it into one continuous DNA sequence. A unitig is based upon a contig, but had any gaps and repetitive regions removed to form a unique genomic region. 
+
 - What is the difference between a ‘contig’ and a ‘scaffold’?
+> A contig is a continuous DNA sequence that is the product of aligning and overlapping short DNA fragments during sequencing. A scaffold, or a supercontig, organizes and combines multiple contigs to form a broader picture of the genome. 
+
 - What are the k-mers? What k-mer(s) should you use? What are the problems and
 benefits of choosing a small kmer? And a big k-mer?
+
 - Some assemblers can include a read-correction step before doing the assembly.
 What is this step doing?
+> The read-correction step handles errors and inaccuracies in the raw sequencing data before passing the file onto the assembler. It removes any mismatched bases, indels, or low-quality regions. It aims to improve the accuracy of the input data, leading to a better quality of the assembled genome. 
+
 - How different do different assemblers perform for the same data?
 - Can you see any other letter apart from AGTC in your assembly? If so, what are
 those?
@@ -59,10 +67,6 @@ the assembly (N50, number of ORFs, completeness, total size, longest contig ...)
 - How does your assembly compare with the reference assembly? What can have
 caused the differences?
 - Why do you think your assembly is better/worse than the public one?
-- When running metaQuast for a metagenome, it may happen that very few contigs
-map back to the reference genomes.
-- Is this expected?
-- Does that mean your assembly is bad? Why?
 
 ## Annotation
 - What types of features are detected by the software? Which ones are more reliable
