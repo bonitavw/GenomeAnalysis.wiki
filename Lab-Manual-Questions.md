@@ -1,17 +1,41 @@
 ## FastQC
 - What is the structure of a FASTQ file?
-- How is the quality of the data stored in the FASTQ files? How are paired reads
-identified?
+> Each sequence in a FASTQ file consists of four lines:
+> 1. A sequence identifier, starting the line with an '@', and includes additional cluster and run information
+> 2. The amino acid sequence
+> 3. A '+' sign, which acts as a separator
+> 4. The base call quality scores, which are based on Phred +33 encoding
+
+
+- How is the quality of the data stored in the FASTQ files? How are paired reads identified?
+> The quality of the data is stored in the fourth line of each sequence, as explained in the previous question. The paired ends are identified by the sequence identifier in the first line. When working with paired-end data, two read files are passed onto the tool (R1, R2) and in both files, the sequence will have the same sequence identifier, ending with either 1 (forward strand) or 2 (reverse strand). 
+
 - How is the quality of your data?
+> The quality of the data is generally good, especially in read File 1. In read file 2 there is a sharp decrease in quality at the end of the sequences. 
+
 - What can generate the issues you observe in your data? Can these cause any
 problems during subsequent analyses?
 
 
 ## Trimmomatic
 - How many reads have been discarded after trimming?
+
+> | # reads before trimming | # reads after trimming | Discarded reads |
+> |-------------------------|------------------------|-----------------|
+> | 1666667                 | 1546653                | 120014          |
+
 - How can this affect your future analyses and results?
+> Discarding reads while trimming can have several consequences on future analysis and the result:
+> 1. It can impact the statistical power of the analysis, as well as reduce the depth and coverage of the data. 
+> 2. It can introduce bias, as it might have selectively removed reads from certain samples or conditions. 
+> 3. It can influence the quality of the mapping, since there are fewer reads available, the read mapping could have a lower coverage and overall accuracy.
+ 
 - How is the quality of your data after trimming?
+
+
 - What do the LEADING, TRAILING and SLIDINGWINDOW options do?
+> To assess the quality of the reads, Trimmomatic uses a 'sliding window'. For example, in the methods, there was chosen for a sliding window of 4:20, meaning that it checks 4 bases (the window) and cuts when the average quality drops below 20. The 'leading' and 'trailing' variables specify the quality under which the beginning or end of the read is trimmed. 
+
 
 ## Assembly
 - What information can you get from the plots and reports given by the assembler (if
