@@ -83,11 +83,16 @@ same number of features as the authors? How do they differ?
 > | rRNA    | 18      |
 > | tRNA    | 70      |
 > | tmRNA   | 1       |
-> The authors only disclose the number of contigs that they found, which was 15 before filtering, and 5 after filtering. This is similar to the amount of contigs in my annotation. 
+>
+> The authors only disclosed the number of contigs that they found, which was 15 before filtering, and 5 contigs after filtering. 
 
 - Why is it more difficult to do the functional annotation in eukaryotic genomes?
+> It can be more difficult due to the presence of introns, alternative splicing or other complex regulatory elements. 
+
 - How many genes are annotated as ‘hypothetical protein’? Why is that so? How
 would you tackle that problem?
+> 1361 genes are labelled as hypothetical proteins, which means that it was not found in any of the protein databases, or have no known function. One possibility to tackle this problem is by performing functional analyses, to provide insights in the gene's role. 
+
 - How can you evaluate the quality of the obtained functional annotation?
 - How comparable are the results obtained from two different structural annotation
 software?
@@ -106,19 +111,28 @@ relate to the type of sequencing data you are mapping?
 
 ## Post-Mapping Analysis
 - What is the structure of a SAM file, and how does it relate to a BAM file?
+> A Sequence Alignment/Map (SAM) file is used to store sequence information and has the following structure:
+> 1. Header: starts with '@' and provides information about the reference genome used, sequencing platform and other data
+> 2. Alignment records: consist of several, tab separated fields including; mapping quality, CIGAR string, and FLAGS indicating properties of the alignment. 
+>
+> Since the SAM file can be relatively big in size, it can be converted into a BAM (binary) file to save space. 
+
 - What is the structure of vcf and bcf files?
+> A Variant Calling Format (VCF) is used to store information about genetic variants and has the following structure:
+> 1. Header: starts with '##' or '#', depending on the information it's providing
+> 2. Variant Records: contains information about the individual genetic variants, and includes; quality scores, reference- and alternate alleles observed. 
+>
+> Just like the BAM, the BCF is the binary variant of the VCF file, to offer more efficient storage and faster processing. 
+
 - How many SNPs and INDELs do you get?
 - How is the quality of those variants?
 - What is the difference between the variant quality, the mapping quality and the
 fastq quality?
-- How are these variantes distributed along the genome?
+- How are these variants distributed along the genome?
 
 ## Read Counting
 - What is the distribution of the counts per gene? Are most genes expressed? How
 many counts would indicate that a gene is expressed?
-- In the metagenomics project, the data doesn’t offer enough statistical power for a
-differential expression analysis. Why not? What can you still tell from the data only
-from the read counts?
 
 ## Expression Analysis
 - If your expression results differ from those in the published article, why could it be?
@@ -126,8 +140,9 @@ from the read counts?
 - What effect and implications has the p-value selection in the expression results?
 - What is the q-value and how does it differ from the p-value? Which one should you
 use to determine if the result is statistically significant?
+
 - Do you need a normalization step? What would you normalize against? Does
 DESeq do it?
+> Normalization is needed, but it is already a built-in step during the DESeq analysis.
+
 - What would you do to increase the statistical power of your expression analysis?
-- In the metagenomics project, the data doesn’t offer enough statistical power for a
-differential expression analysis. Why not? What can you still tell from the data?
