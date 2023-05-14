@@ -71,8 +71,20 @@ caused the differences?
 ## Annotation
 - What types of features are detected by the software? Which ones are more reliable
 a priori?
+> During annotation, six types of features were detected: contigs, bases, CDS, rRNA, tRNA and tmRNA. From the list, the most reliable types of features are bases, contigs and CDS, in this particular order. Since all features are ultimately composed of bases, they are considered to be the most reliable type. CDS refers to the coding region of the sequence, which play a major role in genome expression and are therefore highly conserved. 
+
 - How many features of each kind are detected in your contigs? Do you detect the
 same number of features as the authors? How do they differ?
+> | Feature Type | Count   |
+> |---------|---------|
+> | contigs | 10      |
+> | bases   | 3115044 |
+> | CDS     | 3093    |
+> | rRNA    | 18      |
+> | tRNA    | 70      |
+> | tmRNA   | 1       |
+> The authors only disclose the number of contigs that they found, which was 15 before filtering, and 5 after filtering. This is similar to the amount of contigs in my annotation. 
+
 - Why is it more difficult to do the functional annotation in eukaryotic genomes?
 - How many genes are annotated as ‘hypothetical protein’? Why is that so? How
 would you tackle that problem?
