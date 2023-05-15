@@ -51,6 +51,7 @@ you get any)?
 
 - What are the k-mers? What k-mer(s) should you use? What are the problems and
 benefits of choosing a small kmer? And a big k-mer?
+> K-mers are subsequences of a specific length. Choosing a small k-mer improves sensitivity but increases computational complexity, while a large k-mer enhances specificity but may reduce sensitivity and increase computational demands. When working with Illumina data, a common practice is to work with a k-mer size between 31 to 51. 
 
 - Some assemblers can include a read-correction step before doing the assembly.
 What is this step doing?
@@ -64,6 +65,9 @@ those?
 - What do measures like N50, N90, etc. mean? How can they help you evaluate the
 quality of your assembly? Which measure is the best to summarize the quality of
 the assembly (N50, number of ORFs, completeness, total size, longest contig ...)
+> N50 represents the contig or scaffold size at which half of the total assembly size is contained in contigs or scaffolds of that size or larger. It is a measure of the assembly's contiguity or average contig length. Similar to N50, N90 represents the contig or scaffold size at which 90% of the total assembly size is contained in contigs or scaffolds. 
+
+
 - How does your assembly compare with the reference assembly? What can have
 caused the differences?
 - Why do you think your assembly is better/worse than the public one?
