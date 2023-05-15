@@ -2,6 +2,12 @@
 ### Quality control, a comparison from before and after trimming
 
 
+FastQC is a popular bioinformatics tool used to evaluate the quality of high-throughput sequencing data. It provides a comprehensive report that identifies potential issues in the data. The report includes graphs and statistics on various quality measures like sequence quality, length distribution, GC content, and adapter contamination. 
+
+The table below shows the Per Base Sequence Quality plot for read file 1 and 2, both before and after trimming. This plot provides an overview of the quality scores for each base position in the sequencing reads. It shows the average quality score (phred score) on the y-axis and the position in the read on the x-axis. The plot helps identify regions of the read that may have lower quality scores and helps determine if the reads are in need of filtering or trimming. 
+
+Read File 1 showed good quality both before and after trimming, with high-quality scores throughout the reads. In contrast, Read File 2 initially had poor quality at the end of the reads. However, after trimming, the quality of Read File 2 improved significantly, indicating successful improvement of the data.
+
 |             |  Before trimming          |  After trimming
 |:-----------:|:-------------------------:|:-------------------------:
 | Read File 1 | ![fastqc_1](https://github.com/bonitavw/GenomeAnalysis/assets/45999599/0b47fede-1e43-41ce-b0d6-46231778efad)  |  ![fastqc_1p](https://github.com/bonitavw/GenomeAnalysis/assets/45999599/9a847a5e-e49f-481a-a008-4e8c2e8380ac)
@@ -11,6 +17,7 @@
 ## 3. Genome Evaluation
 
 ### Quast
+
 | Genome statistics           | Canu    | Spades   |
 |-----------------------------|---------|----------|
 | Genome fraction (%)         | 84.942  | 81.566   |
@@ -27,15 +34,20 @@
 | Largest contig              | 2762476 | 114283   |
 | Total length                | 3115044 | 2929089  |
 
-
-When looking at the output of Quast, and comparing both reports, I can note that the Canu assembly is better than the Spades assembly for the following reasons:
+When examining the results from Quast and comparing the reports of both Canu and Spades assemblies, it becomes clear that the Canu assembly outperforms the Spades assembly in several key aspects:
 * Genome fraction: The Canu assembly has a higher genome fraction (84.942%) compared to the Spades assembly (81.566%).
 * Largest alignment: The largest alignment in the Canu assembly (137,654) is significantly larger than the largest alignment in the Spades assembly (78,437).
 * NGA50 and LGA50: The Canu assembly has a higher NGA50 (29,113) and a lower LGA50 (27) compared to the Spades assembly (NGA50: 23,387, LGA50: 36). This means that the Canu assembly has longer, more contiguous sequences that cover the same fraction of the reference genome.
 
-### Mummerplot
 
-| Canu | Spades|
+### Synteny analysis with Mummerplot
+
+Synteny comparison is used to analyze and compare the organization and arrangement of genes or genetic sequences between different genomes. It helps identify regions of similarity or conservation, as well as structural variations, between genomes of closely related species. The blue lines represent forward alignments, while the red lines represent reverse alignments. 
+In the figure for of the Canu assembly, there are four clear lines visible, of which two would be inversions. The length of the lines represent the size of the aligned regions.
+
+
+
+| Canu assembly | Spades assembly |
 |---------|---------|
 | <img src="https://github.com/bonitavw/GenomeAnalysis/blob/main/analysis/03_assembly_evaluation/mummerplot_output_canu/mummerplot_output_canu.png" > | <img src="https://github.com/bonitavw/GenomeAnalysis/blob/main/analysis/03_assembly_evaluation/mummerplot_output_spades/mummerplot_output_spades.png" >|
 
