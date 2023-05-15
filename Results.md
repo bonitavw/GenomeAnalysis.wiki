@@ -54,6 +54,8 @@ In the figure for of the Canu assembly, there are four clear lines visible, of w
 
 ## 4. Genome Annotation
 
+During annotation, six types of features were detected: contigs, bases, CDS, rRNA, tRNA and tmRNA. From the list, the most reliable types of features are bases, contigs and CDS, in this particular order. Since all features are ultimately composed of bases, they are considered to be the most reliable type. CDS refers to the coding region of the sequence, which play a major role in genome expression and are therefore highly conserved.
+
 | Type    | Count   |
 |---------|---------|
 | contigs | 10      |
@@ -63,6 +65,7 @@ In the figure for of the Canu assembly, there are four clear lines visible, of w
 | tRNA    | 70      |
 | tmRNA   | 1       |
 
+The distribution of genes per contig is shown in the table below.
 | Contig      | Count   |
 |-------------|---------|
 | tig00000001 | 2762476 |
@@ -78,7 +81,9 @@ In the figure for of the Canu assembly, there are four clear lines visible, of w
 
 ### Genes related to drug resistance
 
-Grep search on the word 'resistance' in the .gff file:
+During the analysis of the genome annotation file, a search for genes related to drug resistance was performed. The search focused on identifying genes associated with the keywords "resistance" and "drug" in the annotation file. The results revealed several genes that are potentially involved in drug resistance mechanisms. 
+
+When searching for the word "resistance":
 | Contig      | ID             | Gene   | Product                                                                         |
 |-------------|----------------|--------|---------------------------------------------------------------------------------|
 | tig00000001 | EJCDLKNP_00358 | ohrR   | Organic hydroperoxide resistance transcriptional regulator                      |
@@ -94,8 +99,8 @@ Grep search on the word 'resistance' in the .gff file:
 | tig00000005 | EJCDLKNP_03039 | vanA_1 | Vancomycin/teicoplanin A-type resistance protein VanA                           |
 | tig00000005 | EJCDLKNP_03079 | vanA_2 | Vancomycin/teicoplanin A-type resistance protein VanA                           |
 
-notice the word 'efflux'.
-Grep search on the word 'drug' in the .gff file:
+
+When searching for the word "drug":
 | Contig      | ID             | Gene   | Product                                                                         |
 |-------------|----------------|--------|---------------------------------------------------------------------------------|
 | tig00000001 | EJCDLKNP_01134 | NA     | Putative multidrug export ATP-binding/permease protein                          |
