@@ -83,7 +83,7 @@ SPAdes is a genome assembly algorithm designed for bacterial data. It works with
 
 ```
 spades.py --pe1-1 ${TRIM_DATA}/E745-1.L500_SZAXPI015146-56_1P_clean.fq.gz --pe1-2 ${TRIM_DATA}/E745-1.L500_SZAXPI015146-56_2P_clean.fq.gz \
-    --isolate -o ${ANALYSIS_DIR}/02_genome_assembly/spades_output
+    --isolate --nanopore ${NANOPORE_DATA}/E745_all.fasta.gz -o ${ANALYSIS_DIR}/02_genome_assembly/spades_output 
 ```
 
 ### Canu
