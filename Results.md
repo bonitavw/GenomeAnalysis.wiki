@@ -42,8 +42,8 @@ When examining the results from Quast and comparing the reports of both Canu and
 
 ### Synteny analysis with Mummerplot
 
-Synteny comparison is used to analyze and compare the organization and arrangement of genes or genetic sequences between different genomes. It helps identify regions of similarity or conservation, as well as structural variations, between genomes of closely related species. The blue lines represent forward alignments, while the red lines represent reverse alignments. 
-In the figure for of the Canu assembly, there are four clear lines visible, of which two would be inversions. The length of the lines represent the size of the aligned regions.
+Synteny comparison is used to analyze and compare the organization and arrangement of genes or genetic sequences between different genomes. It helps identify regions of similarity or conservation, as well as structural variations, between genomes of closely related species. The red lines represent forward alignments, while the blue lines represent reverse alignments. 
+In the figure for the Canu assembly, there are four clear lines visible, of which two would be inversions. The length of the lines represents the size of the aligned regions.
 
 
 
@@ -115,7 +115,7 @@ When searching for the word "drug":
 
 
 ## 6. Comparative Genomics
-The results display the top five genes that were upregulated and downregulated in the experimental conditions compared to the control condition (condition_Serum_vs_BH). The log2 fold change represents the magnitude of change in gene expression, with positive values indicating upregulation and negative values indicating downregulation. The statistical significance of the differential expression was evaluated using the statistical test, and p-values were adjusted for multiple testing using the padj (adjusted p-value) column. The padj values reflect the significance of the differential expression after correcting for false discovery rate (FDR).
+The results display the top five genes that were upregulated and downregulated in the experimental conditions compared to the control condition (condition_Serum_vs_BH). The log2 fold change represents the magnitude of change in gene expression, with positive values indicating upregulation and negative values indicating downregulation. The statistical significance of the differential expression was evaluated using the statistical test, and p-values were adjusted for multiple testing using the padj (adjusted p-value) column. The padj values reflect the significance of the differential expression after correcting for the false discovery rate (FDR).
 
 The top 5 upregulated genes, sorted by log2 fold change:
 |ID             |Gene                 |Product                                                      |log2FoldChange   |pvalue           |padj                  |
@@ -126,6 +126,7 @@ The top 5 upregulated genes, sorted by log2 fold change:
 |EJCDLKNP_00591 |purL                 |Phosphoribosylformylglycinamidine synthase subunit PurL     |8.94826111153743 |3.61830248804034e-90 |1.82986206634229e-89  |
 |EJCDLKNP_00590 |purF                 |Amidophosphoribosyltransferase                              |8.8327096770055  |2.96677317419673e-144|2.1475148470571e-143  |
 
+The paper described that a gene cluster involved in purine biosynthesis was among the most upregulated genes when E. faecium was grown in human serum. This upregulation suggests that these genes contribute significantly to the bacterium's ability to proliferate in such conditions. This table of the top 5 most up-regulated genes highlights the importance of purine biosynthesis, as all of the five genes were involved in this process. Notably, the gene purF was found in both the paper, as well as this analysis.  
 
 The top 5 downregulated genes, sorted by log2 fold change:
 | ID             | Gene   | Product                                           | log2FoldChange   | pvalue            | padj               |
@@ -137,7 +138,11 @@ The top 5 downregulated genes, sorted by log2 fold change:
 | EJCDLKNP_00197 | fruA_1 | PTS system fructose-specific EIIABC component     | -5.55612096076346| 0                 | 0                  |
 
 
-MA plots are used to provide a graphical representation of the differences in gene expressions between two conditions. The grey dots represent genes that do not show much variation in expression levels, while the blue dots indicate genes with high differential expression levels. The triangles at the top and bottom of the plot indicate genes with exceptionally high or low expression levels. 
+MA plots are used to provide a graphical representation of the differences in gene expressions between two conditions. The grey dots represent genes that do not show much variation in expression levels, while the blue dots indicate genes with high differential expression levels. The triangles at the top and bottom of the plot indicate genes with exceptionally high or low expression levels. This plot shows that a majority of the genes are differentially expressed, with a vast percentage even showing high differential expression levels.
 
 ![MAplot](https://github.com/bonitavw/GenomeAnalysis/blob/main/analysis/06_comparative_genomics/MAplot.png)
+
+The heatmap was constructed by filtering genes based on their p-value and log2 fold change, resulting in the selection of the top 50 genes. Among these genes, 46 showed upregulation in the serum condition. In contrast, four genes exhibited upregulation specifically in the 'BH' condition, while the remaining genes showed downregulation. These four genes (IDs: EJCDLKNP_01859, EJCDLKNP_00196, EJCDLKNP_00844, EJCDLKNP_00843) that were downregulated in the serum condition were previously identified as the top downregulated genes in the table provided above, providing further insight into their functional role.
+
+
 ![heatmap](https://github.com/bonitavw/GenomeAnalysis/blob/main/analysis/06_comparative_genomics/heatmap.png)
