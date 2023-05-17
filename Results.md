@@ -118,23 +118,24 @@ When searching for the word "drug":
 The results display the top five genes that were upregulated and downregulated in the experimental conditions compared to the control condition. The log2 fold change represents the magnitude of change in gene expression, with positive values indicating upregulation and negative values indicating downregulation. The statistical significance of the differential expression was evaluated using the statistical test, and p-values were adjusted for multiple testing using the padj (adjusted p-value) column. The padj values reflect the significance of the differential expression after correcting for false discovery rate (FDR).
 
 The top 5 upregulated genes, sorted by log2 fold change:
-| Gene | ID             | baseMean       | log2FoldChange   | lfcSE            | stat              | pvalue           | padj                  |
-|------|----------------|------------------|------------------|-------------------|------------------|-----------------------|-----------------------|
-| purS | EJCDLKNP_00593 | 9229.96296070903 | 9.5398617023098  | 0.173415103740693 | 55.011711762862  | 0                     | 0                     |
-| purQ | EJCDLKNP_00592 | 35737.3345582505 | 9.17932537423024 | 0.469699284676678 | 19.5429835081587 | 4.73329538080752e-85  | 2.27501109183133e-84  |
-| purC | EJCDLKNP_00594 | 37593.9201076054 | 9.01881644996045 | 0.391089590152185 | 23.0607427992419 | 1.14766784290543e-117 | 7.10844164966582e-117 |
-| purL | EJCDLKNP_00591 | 110879.55898451  | 8.94826111153743 | 0.4444057884551   | 20.1353387917032 | 3.61830248804034e-90  | 1.82986206634229e-89  |
-| purF | EJCDLKNP_00590 | 51775.0302962176 | 8.8327096770055  | 0.345377890558277 | 25.5740448895791 | 2.96677317419673e-144 | 2.1475148470571e-143  |
+|ID             |Gene                 |Product                                                      |log2FoldChange   |pvalue           |padj                  |
+|---------------|---------------------|-------------------------------------------------------------|-----------------|-----------------|-----------------------|
+|EJCDLKNP_00593 |purS                 |Phosphoribosylformylglycinamidine synthase subunit PurS     |9.5398617023098  |0                |0                      |
+|EJCDLKNP_00592 |purQ                 |Phosphoribosylformylglycinamidine synthase subunit PurQ     |9.17932537423024 |4.73329538080752e-85 |2.27501109183133e-84  |
+|EJCDLKNP_00594 |purC                 |Phosphoribosylaminoimidazole-succinocarboxamide synthase    |9.01881644996045 |1.14766784290543e-117|7.10844164966582e-117 |
+|EJCDLKNP_00591 |purL                 |Phosphoribosylformylglycinamidine synthase subunit PurL     |8.94826111153743 |3.61830248804034e-90 |1.82986206634229e-89  |
+|EJCDLKNP_00590 |purF                 |Amidophosphoribosyltransferase                              |8.8327096770055  |2.96677317419673e-144|2.1475148470571e-143  |
 
 
 The top 5 downregulated genes, sorted by log2 fold change:
-| Gene | ID             | baseMean         | log2FoldChange    | lfcSE              | stat              | pvalue               | padj                 |
-|------|----------------|------------------|-------------------|--------------------|-------------------|----------------------|----------------------|
-| lacS | EJCDLKNP_01859 | 1654.93627285737 | -6.19945192684783 | 0.157634333383908  | -39.3280562283946 | 0                    | 0                    |
-| lacC_1 | EJCDLKNP_00196 | 18103.1754762889 | -6.07351405036102 | 0.0998591117056271 | -60.820829933527  | 0                    | 0                    |
-| acpA | EJCDLKNP_00844 | 28408.3425348697 | -5.71420051141841 | 0.0863558304584447 | -66.170407731394  | 0                    | 0                    |
-| fabD | EJCDLKNP_00843 | 34608.8239719947 | -5.6805569957461  | 0.07208533915617   | -78.8032221564415 | 0                    | 0                    |
-| fruA_1 | EJCDLKNP_00197 | 16465.267307955 | -5.55612096076346	| 0.0635950189706988 | -87.3672348981203 |0 | 0|
+| ID             | Gene   | Product                                           | log2FoldChange   | pvalue            | padj               |
+|----------------|--------|---------------------------------------------------|------------------|-------------------|--------------------|
+| EJCDLKNP_01859 | lacS   | Lactose permease                                 | -6.19945192684783| 0                 | 0                  |
+| EJCDLKNP_00196 | lacC_1 | Tagatose-6-phosphate kinase                       | -6.07351405036102| 0                 | 0                  |
+| EJCDLKNP_00844 | acpA   | Acyl carrier protein                              | -5.71420051141841| 0                 | 0                  |
+| EJCDLKNP_00843 | fabD   | Malonyl CoA-acyl carrier protein transacylase     | -5.6805569957461 | 0                 | 0                  |
+| EJCDLKNP_00197 | fruA_1 | PTS system fructose-specific EIIABC component     | -5.55612096076346| 0                 | 0                  |
+
 
 
 ![MAplot](https://github.com/bonitavw/GenomeAnalysis/blob/main/analysis/06_comparative_genomics/MAplot.png)
