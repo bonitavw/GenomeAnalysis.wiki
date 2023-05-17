@@ -9,8 +9,7 @@ The main analyses that are included in this study are:
 
 ## Workflow
 
-![Workflow GenomeAnalysis](https://github.com/bonitavw/GenomeAnalysis/assets/45999599/7ae7e2ac-12ae-4726-86ef-543557ffee7d)
-
+<img src="https://github.com/bonitavw/GenomeAnalysis/assets/45999599/7ae7e2ac-12ae-4726-86ef-543557ffee7d" width="200">
 
 ## Timeline
 
