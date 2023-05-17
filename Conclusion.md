@@ -1,6 +1,6 @@
 The aim of this project was to replicate the methods of the paper 'RNA-seq and Tn-seq reveal fitness determinants of vancomycin-resistant Enterococcus faecium during growth in human serum', published by Xinglin Zhang et al.
 
-The paper described that a gene cluster involved in purine biosynthesis was among the most upregulated genes when E. faecium was grown in human serum. This upregulation suggests that these genes contribute significantly to the bacterium's ability to proliferate in such conditions. This table of the top 5 most up-regulated genes highlights the importance of purine biosynthesis, as all of the five genes were involved in this process. Notably, the gene purF was found in both the paper, as well as this analysis.  
+The paper described that a gene cluster involved in purine biosynthesis was among the most upregulated genes when E. faecium was grown in human serum. This upregulation suggests that these genes contribute significantly to the bacterium's ability to proliferate in such conditions. This table of the top 5 most up-regulated genes highlights the importance of purine biosynthesis, as all of the five genes were involved in this process.
 
 The top 5 upregulated genes, sorted by log2 fold change:
 |ID             |Gene                 |Product                                                      |log2FoldChange   |pvalue           |padj                  |
