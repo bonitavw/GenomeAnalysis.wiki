@@ -137,6 +137,7 @@ The top 5 downregulated genes, sorted by log2 fold change:
 | EJCDLKNP_00197 | fruA_1 | PTS system fructose-specific EIIABC component     | -5.55612096076346| 0                 | 0                  |
 
 
+MA plots are used to provide a graphical representation of the differences in gene expressions between two conditions. The grey dots represent genes that do not show much variation in expression levels, while the blue dots indicate genes with high differential expression levels. The triangles at the top and bottom of the plot indicate genes with exceptionally high or low expression levels. 
 
 ![MAplot](https://github.com/bonitavw/GenomeAnalysis/blob/main/analysis/06_comparative_genomics/MAplot.png)
 ![heatmap](https://github.com/bonitavw/GenomeAnalysis/blob/main/analysis/06_comparative_genomics/heatmap.png)
