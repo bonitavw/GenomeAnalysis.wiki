@@ -2,4 +2,3 @@
 * [Methods](https://github.com/bonitavw/GenomeAnalysis/wiki/Methods)
 * [Results](https://github.com/bonitavw/GenomeAnalysis/wiki/Results)
 * [Conclusion](https://github.com/bonitavw/GenomeAnalysis/wiki/Conclusion)
-* [Lab Manual Questions](https://github.com/bonitavw/GenomeAnalysis/wiki/Lab-Manual-Questions)
