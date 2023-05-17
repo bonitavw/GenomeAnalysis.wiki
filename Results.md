@@ -115,6 +115,7 @@ When searching for the word "drug":
 
 
 ## 6. Comparative Genomics
+The results display the top five genes that were upregulated and downregulated in the experimental conditions compared to the control condition. The log2 fold change represents the magnitude of change in gene expression, with positive values indicating upregulation and negative values indicating downregulation. The statistical significance of the differential expression was evaluated using the statistical test, and p-values were adjusted for multiple testing using the padj (adjusted p-value) column. The padj values reflect the significance of the differential expression after correcting for false discovery rate (FDR).
 
 The top 5 upregulated genes, sorted by log2 fold change:
 | Gene | ID             | baseMean       | log2FoldChange   | lfcSE            | stat              | pvalue           | padj                  |
